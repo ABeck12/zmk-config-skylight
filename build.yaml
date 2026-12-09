@@ -24,4 +24,4 @@ include:
   - board: nice_nano//zmk
     shield: skylight_right
   - board: nice_nano//zmk
-    shiled: settings_reset
+    shield: settings_reset
