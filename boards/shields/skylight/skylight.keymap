@@ -57,13 +57,13 @@ lower_layer {
 // |      |      | HOME |  UP  | END  |      |                   |      |      | LG+PGU | LG+PGD |      |      |
 // | CAPS |      | LEFT | DOWN | RIGHT|      |                   |      |      |        |        |      |      |
 // |      |      |      | PGDN | PGUP |      |                   |      |      |        |        |      |      |
-//               |      |      | DEL  |      |                   |      |      |        |        |
+//               |      |      |      |      |                   |      |      |        |        |
             bindings = <
 &none    &none   &none    &none     &none     &none               &none   &none   &none         &none         &none   &none
 &none    &none   &kp HOME &kp UP    &kp END   &none               &none   &none   &kp LG(PG_UP) &kp LG(PG_DN) &none   &none
 &kp CAPS &none   &kp LEFT &kp DOWN  &kp RIGHT &none               &none   &none   &none         &none         &none   &none
 &none    &none   &none    &kp PG_DN &kp PG_UP &none               &none   &none   &none         &none         &none   &none
-                 &none    &none     &kp DEL   &none               &none   &none   &none         &none
+                 &none    &none     &none     &none               &none   &none   &none         &none
             >;
         };
 
