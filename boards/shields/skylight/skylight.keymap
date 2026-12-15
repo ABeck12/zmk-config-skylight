@@ -8,26 +8,6 @@
 #define BOTH 3
 
 / {
-    macros {
-        supgup: supgup {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LGUI>
-                , <&kp PG_UP>
-                , <&macro_release &kp LGUI>;
-        };
-        // SUPER + PG DOWN macro
-        supgdn: supgdn {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LGUI>
-                , <&kp PG_DN>
-                , <&macro_release &kp LGUI>;
-        };
-    };
-
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
@@ -73,33 +53,33 @@
 
 lower_layer {
 // -------------------------------------------------------------------------------------------------------------
-// |      |      |      |      |      |      |                   |      |      |      |      |      |      |
-// |      |      | HOME |  UP  | END  |      |                   |      |      |      |      |      |      |
-// | CAPS |      | LEFT | DOWN | RIGHT|      |                   |      |      |      |      |      |      |
-// |      |      |      | PGDN | PGUP |      |                   |      |      |      |      |      |      |
-//               |      |      | DEL  |      |                   |      |      |      |      |
+// |      |      |      |      |      |      |                   |      |      |        |        |      |      |
+// |      |      | HOME |  UP  | END  |      |                   |      |      | LG+PGU | LG+PGD |      |      |
+// | CAPS |      | LEFT | DOWN | RIGHT|      |                   |      |      |        |        |      |      |
+// |      |      |      | PGDN | PGUP |      |                   |      |      |        |        |      |      |
+//               |      |      | DEL  |      |                   |      |      |        |        |
             bindings = <
-&none    &none   &none    &none     &none     &none               &none   &none   &none   &none   &none   &none
-&none    &none   &kp HOME &kp UP    &kp END   &none               &none   &none   &none   &none   &none   &none
-&kp CAPS &none   &kp LEFT &kp DOWN  &kp RIGHT &none               &none   &none   &none   &none   &none   &none
-&none    &none   &none    &kp PG_DN &kp PG_UP &none               &none   &none   &none   &none   &none   &none
-                 &none    &none     &kp DEL   &none               &none   &none   &none   &none
+&none    &none   &none    &none     &none     &none               &none   &none   &none         &none         &none   &none
+&none    &none   &kp HOME &kp UP    &kp END   &none               &none   &none   &kp LG(PG_UP) &kp LG(PG_DN) &none   &none
+&kp CAPS &none   &kp LEFT &kp DOWN  &kp RIGHT &none               &none   &none   &none         &none         &none   &none
+&none    &none   &none    &kp PG_DN &kp PG_UP &none               &none   &none   &none         &none         &none   &none
+                 &none    &none     &kp DEL   &none               &none   &none   &none         &none
             >;
         };
 
         both_layer {
 // -------------------------------------------------------------------------------------------------------------
-// |  F1   |  F2  |  F3  |  F4  |  F5  |  F6  |                   |  F7  |  F8   |  F9  |  F10 |  F11  |  F12  |
-// |  MUTE | VOLDN| VOLUP| PREV | PLAY | NEXT |                   | BRIDN| BRIUP |LG+PGU|LG+PGD| PSCRN |       |
-// |       |      |      |      |      |      |                   |      |       |      |      |       |       |
-// | BTCLR | BT1  | BT2  | BT3  | BT4  | BT5  |                   |      |       |      |      |       |       |
+// |  F1   |  F2  |  F3  |  F4  |  F5  |  F6  |                   |  F7  |  F8   |  F9  |  F10 |  F11 |  F12  |
+// |  MUTE | VOLDN| VOLUP| PREV | PLAY | NEXT |                   | BRIDN| BRIUP |LG+PGU|      |      |       |
+// |       |      |      |      |      |      |                   |      |       |      |      |      |       |
+// | BTCLR | BT1  | BT2  | BT3  | BT4  | BT5  |                   |      |       |      |      |      |       |
 //                |      |      |      |      |                   |      |       |      |      |
             bindings = <
-&kp F1     &kp F2       &kp F3       &kp F4       &kp F5       &kp F6       &kp F7       &kp F8       &kp F9        &kp F10       &kp F11   &kp F12
-&kp K_MUTE &kp K_VOL_DN &kp K_VOL_UP &kp K_PREV   &kp K_PP     &kp K_NEXT   &kp C_BRI_DN &kp C_BRI_UP &kp LG(PG_UP) &kp LG(PG_DN) &kp PSCRN &none
-&none      &none        &none        &none        &none        &none        &none        &none        &none         &none         &none     &none
-&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none        &none        &none         &none         &none     &none
-                        &none        &none        &none        &none        &none        &none        &none         &none
+&kp F1     &kp F2       &kp F3       &kp F4       &kp F5       &kp F6       &kp F7       &kp F8       &kp F9  &kp F10  &kp F11   &kp F12
+&kp K_MUTE &kp K_VOL_DN &kp K_VOL_UP &kp K_PREV   &kp K_PP     &kp K_NEXT   &kp C_BRI_DN &kp C_BRI_UP &none   &none    &kp PSCRN &none
+&none      &none        &none        &none        &none        &none        &none        &none        &none   &none    &none     &none
+&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none        &none        &none   &none    &none     &none
+                        &none        &none        &none        &none        &none        &none        &none   &none
             >;
         };
     };
